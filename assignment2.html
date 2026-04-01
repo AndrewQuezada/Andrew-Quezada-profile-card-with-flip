@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>profile card 1</title>
+    <style>
+        body{
+            background-color: rgb(223, 223, 223);
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            min-height: 100vh;
+            margin: 0;
+        }
+        #card-container{
+            perspective: 1000px;
+        }
+
+        .card{
+            width: 550px;
+            height: 700px;
+            border-radius: 20px;
+        }
+
+        .inner{
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition:transform 0.7s;
+        }
+
+        .inner.flipped{
+            transform: rotateY(180deg);
+        }
+
+        .card-front{
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            position: absolute;
+            backface-visibility: hidden;
+            background-color: white;
+            box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+        }
+        .card-back{
+            width: 100%;
+            height: 100%;
+            box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+            position: absolute;
+            backface-visibility: hidden;
+            background-color: white;
+            transform: rotateY(180deg);
+            border-radius: 20px;
+        }
+
+        p{
+            font-size:30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: gray;
+        }
+        h2{
+            font-size:60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .imagesone{
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            border-radius: 50%;
+            justify-self: center;
+        }
+        button{
+            width: 100px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            justify-self: center;
+            background-color: rgb(50, 50, 255);
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="card-container"></div>
+    
+    <script>
+
+        let container = document.getElementById('card-container');
+
+        let card = document.createElement('div');
+        card.className = "card";
+
+        let inner = document.createElement('div');
+         inner.classList.add("inner");
+        
+         let front = document.createElement('div');
+         front.classList.add("card-front")
+        let image = document.createElement("img");
+        image.classList.add("imagesone");
+        image.setAttribute('src', "pfp.png");
+        image.alt = "pfp";
+
+       
+
+        let h1 = document.createElement('h2');
+         h1.textContent = "John Doe";
+  
+        let h3 = document.createElement('p');
+        h3.textContent = "Web Developer";
+  
+        let h4 = document.createElement('button');
+        h4.textContent = "flip to back";
+
+        front.appendChild(image); 
+        front.appendChild(h1);
+        front.appendChild(h3);
+        front.appendChild(h4);
+
+        inner.appendChild(front)
+      
+
+        //card 2
+
+        let back = document.createElement('div');
+        back.classList.add('card-back');
+
+        let h1_back = document.createElement('h2');
+        h1_back.textContent = "Profile Details";
+    
+        let h3_back = document.createElement('p');
+        h3_back.textContent = "E-mail: Ex@email.com";
+
+        let h5_back = document.createElement('p');
+        h5_back.textContent = "Phone: 123-456-7890";
+
+        let h6_back = document.createElement('p');
+        h6_back.textContent = "City: Phoenix, AZ";
+
+        let h7_back = document.createElement('p');
+        h7_back.textContent = "Hobby: Coding";
+
+        let h4_back = document.createElement('button');
+        h4_back.textContent = "flip to front";
+        
+        back.appendChild(h1_back);
+        back.appendChild(h3_back);
+        back.appendChild(h5_back);
+        back.appendChild(h6_back);
+        back.appendChild(h7_back);
+        back.appendChild(h4_back);
+    
+       inner.appendChild(back);
+       card.appendChild(inner)
+
+        container.appendChild(card);
+
+       let flipped = false;
+
+        h4.onclick = flipCard;
+        h4_back.onclick = flipCard;
+
+        function flipCard() {
+        if (flipped) {
+            inner.style.transform = 'rotateY(0deg)';
+        } else {
+            inner.style.transform = 'rotateY(180deg)';
+        }
+            flipped = !flipped;
+        }
+    </script>
+</body>
+</html>
